@@ -1,0 +1,143 @@
+IoT LAB: Node-RED + InfluxDB + Grafana (STEP-BY-STEP)
+🖥️ STEP 0: Open 3 Terminals
+🟢 Terminal 1:
+node-red
+🔵 Terminal 2:
+cd D:\iot\influxdb-1.8.10_windows_amd64\influxdb-1.8.10-1
+influxd
+🟣 Terminal 3:
+
+(Start Grafana service OR already running)
+
+👉 Open:
+
+http://localhost:3000
+📦 STEP 1: Setup InfluxDB
+
+Open new terminal:
+
+cd D:\iot\influxdb-1.8.10_windows_amd64\influxdb-1.8.10-1
+influx
+Create database:
+CREATE DATABASE nodered_db
+USE nodered_db
+SHOW DATABASES
+🔌 STEP 2: Setup Node-RED
+
+👉 Open:
+
+http://localhost:1880
+Install nodes (only once)
+
+Menu → Manage Palette → Install:
+
+node-red-dashboard
+node-red-contrib-influxdb
+🧩 STEP 3: Create Flow
+Drag nodes:
+Inject
+Function
+InfluxDB out
+Gauge (2)
+Chart
+Function node code:
+msg.measurement = "sensor_data";
+msg.payload = {
+    temperature: Math.floor(Math.random()*100),
+    humidity: Math.floor(Math.random()*100)
+};
+return msg;
+🔗 STEP 4: Configure InfluxDB node
+
+Double click → add server:
+
+Name: InfluxDB_local
+Version: 1.x
+Host: localhost
+Port: 8086
+Database: nodered_db
+Username: (empty)
+Password: (empty)
+🔁 STEP 5: Connect flow
+Inject → Function → InfluxDB
+                   → Gauge (temp)
+                   → Chart
+▶️ STEP 6: Deploy & Run
+
+Click:
+👉 Deploy
+
+Then:
+👉 Click Inject button
+
+🧪 STEP 7: Verify in InfluxDB
+USE nodered_db
+SHOW MEASUREMENTS
+
+👉 Output:
+
+sensor_data
+🌐 STEP 8: Open Dashboard (Node-RED)
+http://localhost:1880/ui
+
+👉 You’ll see:
+
+Gauges
+Chart
+📊 STEP 9: Setup Grafana
+
+👉 Open:
+
+http://localhost:3000
+
+Login:
+
+admin / admin
+Add Data Source
+
+Settings → Data Sources → InfluxDB
+
+Fill:
+
+URL: http://localhost:8086
+Database: nodered_db
+Query Language: InfluxQL
+
+👉 Click:
+Save & Test
+
+📈 STEP 10: Create Dashboard
+
+👉 Dashboards → Create → Add Panel
+
+Temperature query:
+SELECT mean("temperature") FROM "sensor_data" WHERE $timeFilter GROUP BY time($__interval)
+Humidity query:
+SELECT mean("humidity") FROM "sensor_data" WHERE $timeFilter GROUP BY time($__interval)
+🎮 STEP 11: Change Visualization
+
+👉 Change:
+
+Time series → Gauge
+
+Set:
+
+Min: 0
+Max: 100
+⏱️ STEP 12: Set Time Interval
+
+Top right:
+
+👉 Change to:
+
+Last 5 minutes
+
+👉 Click refresh icon 🔄
+
+🎯 FINAL OUTPUT
+
+✔ Real-time updating dashboard
+✔ Temperature + Humidity gauges
+✔ Data from Node-RED
+✔ Stored in InfluxDB
+✔ Visualized in Grafana

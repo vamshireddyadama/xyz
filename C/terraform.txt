@@ -1,0 +1,125 @@
+✅ TERRAFORM + AWS EC2 – COMPLETE STEP-BY-STEP
+🔷 PART 1: CREATE IAM USER (FOR TERRAFORM)
+🔹 Step 1: Open IAM
+Login AWS
+Search → AWS Identity and Access Management
+🔹 Step 2: Create User
+Click → Users → Create user
+Username → terraform-user
+Click → Next
+🔹 Step 3: Set Permissions
+
+✔ Select:
+
+Attach policies directly
+
+✔ Choose:
+
+AdministratorAccess
+🔹 Step 4: Create User
+
+👉 Click Create user
+
+🔹 Step 5: Create Access Keys (VERY IMPORTANT)
+Click your user → terraform-user
+Go to → Security credentials tab
+Click → Create access key
+Choose → CLI
+Download .csv file
+
+👉 Contains:
+
+Access Key ID
+Secret Access Key
+🔷 PART 2: SETUP POWERSHELL
+🔹 Step 1:
+
+Open Windows PowerShell (Run as Administrator)
+
+🔹 Step 2: Create Folder
+mkdir terraform-lab
+cd terraform-lab
+🔷 PART 3: CONFIGURE AWS CLI
+🔹 Step 1:
+
+Run:
+
+aws configure
+🔹 Step 2: Enter Details
+
+Paste from CSV:
+
+AWS Access Key → (paste)
+AWS Secret Key → (paste)
+Region → ap-south-1
+Output → json
+🔷 PART 4: VERIFY TERRAFORM
+🔹 Step 1:
+terraform -v
+
+✔ Should show version
+
+🔷 PART 5: CREATE TERRAFORM FILE
+🔹 Step 1:
+notepad main.tf
+🔹 Step 2: Paste CORRECT CODE (IMPORTANT)
+provider "aws" {
+  region = "ap-south-1"
+}
+
+resource "aws_instance" "example" {
+  ami           = "ami-0f58b397bc5c1f2e8"
+  instance_type = "t2.micro"
+
+  tags = {
+    Name = "SuryaUbuntu"
+  }
+}
+
+👉 Save and close
+
+🔷 PART 6: RUN TERRAFORM COMMANDS
+🔹 Step 1: Initialize
+terraform init
+
+✔ Downloads AWS provider
+
+🔹 Step 2: Plan
+terraform plan
+
+✔ Shows what will be created
+
+🔹 Step 3: Apply
+terraform apply
+
+👉 Type:
+
+yes
+
+✔ Instance will be created
+
+🔷 PART 7: VERIFY IN AWS
+Go to → Amazon EC2
+Click → Instances
+
+✔ You should see:
+
+Instance name → SuryaUbuntu
+Status → Running
+🔷 PART 8: DESTROY (DELETE INSTANCE)
+terraform destroy
+
+👉 Type:
+
+yes
+
+✔ Instance deleted
+
+🎯 FINAL OUTPUT
+
+✔ IAM user created
+✔ Access keys configured
+✔ Terraform file created
+✔ EC2 instance launched
+✔ Instance verified
+✔ Instance deleted

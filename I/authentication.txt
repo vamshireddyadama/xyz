@@ -1,0 +1,76 @@
+NODE-RED LOGIN SECURITY (COPY STEPS)
+🟢 STEP 1: Stop Node-RED
+
+In Node-RED terminal:
+
+Ctrl + C
+🔑 STEP 2: Generate Password Hash
+
+Run:
+
+node-red admin hash-pw
+
+👉 Type password:
+
+admin123
+
+👉 You will get output like:
+
+$2b$08$abcxyz12345....
+
+👉 COPY this FULL line
+
+📂 STEP 3: Open settings.js
+
+Go to:
+
+C:\Users\YOUR_USERNAME\.node-red\
+
+Open file:
+
+settings.js
+✏️ STEP 4: Copy this EXACT code
+
+Paste inside settings.js (search adminAuth and replace or add):
+
+adminAuth: {
+    type: "credentials",
+    users: [{
+        username: "admin",
+        password: "PASTE_HASH_HERE",
+        permissions: "*"
+    }]
+},
+⚠️ IMPORTANT (DO THIS CAREFULLY)
+
+👉 Replace:
+
+PASTE_HASH_HERE
+
+with your copied hash
+
+Example:
+
+password: "$2b$08$abcxyz12345...."
+❗ STEP 5: Check these (VERY IMPORTANT)
+
+✔ No // before adminAuth
+✔ Comma at end },
+✔ Quotes are correct
+✔ Hash fully pasted
+
+💾 STEP 6: Save file
+▶️ STEP 7: Start Node-RED
+node-red
+🌐 STEP 8: Open login page
+
+👉 Open:
+
+http://localhost:1880
+🔐 STEP 9: Login
+Username: admin
+Password: admin123
+✅ DONE
+
+✔ Login enabled
+✔ Security configured

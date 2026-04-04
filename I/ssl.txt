@@ -1,0 +1,73 @@
+🔐 NODE-RED SSL/TLS WITH ENVIRONMENT VARIABLE (FULL STEPS)
+🧠 AIM
+
+👉 To enable HTTPS in Node-RED using SSL certificate and configure OpenSSL using environment variables.
+
+⚙️ STEP 1: Add OpenSSL to Environment Variables
+🔵 1. Copy OpenSSL path
+C:\Program Files\OpenSSL-Win64\bin
+⚙️ 2. Open Environment Variables
+Win + S → type "Environment Variables"
+
+👉 Click: Edit the system environment variables
+
+⚙️ 3. Open PATH
+
+👉 Click:
+
+Environment Variables
+Under System Variables → select Path → Edit
+➕ 4. Add path
+
+👉 Click New → paste:
+
+C:\Program Files\OpenSSL-Win64\bin
+
+👉 Click OK → OK → OK
+
+🔄 5. Open NEW Command Prompt
+🧪 6. Verify
+openssl version
+
+👉 Output:
+
+OpenSSL 3.x.x
+🔑 STEP 2: Generate SSL Certificate
+Move to safe folder:
+cd %USERPROFILE%\Documents
+Run command:
+openssl req -x509 -newkey rsa:2048 -nodes -keyout privatekey.pem -out certificate.pem -days 365
+Enter details:
+Country: IN
+State: AP
+City: Vijayawada
+Organization: CSE
+Common Name: localhost
+
+👉 Press Enter for remaining
+
+Files created:
+privatekey.pem
+certificate.pem
+📂 STEP 3: Copy files to Node-RED
+C:\Users\surya\.node-red\
+✏️ STEP 4: Configure HTTPS in Node-RED
+
+Open:
+
+C:\Users\surya\.node-red\settings.js
+Add:
+https: {
+    key: require("fs").readFileSync("C:/Users/surya/.node-red/privatekey.pem"),
+    cert: require("fs").readFileSync("C:/Users/surya/.node-red/certificate.pem")
+},
+▶️ STEP 5: Run Node-RED
+node-red
+🌐 STEP 6: Open Secure Node-RED
+https://localhost:1880
+⚠️ Browser warning
+
+👉 Click:
+
+Advanced
+Proceed

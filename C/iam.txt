@@ -1,0 +1,149 @@
+🔷 PART 1: LOGIN & SET REGION
+Open: https://console.aws.amazon.com/
+Login using root user
+Top right → Select region:
+👉 Asia Pacific (Mumbai) ✅
+🔷 PART 2: OPEN IAM
+Search → AWS Identity and Access Management
+Open IAM Dashboard
+🔷 PART 3: CREATE USERS
+🔹 Create user1
+Click → Users → Create user
+Username → user1
+✔ Enable AWS Console access
+Password → Custom (User@123)
+Permissions → Skip (we assign via groups)
+Click → Create user
+🔹 Create user2
+
+Repeat:
+
+Username → user2
+Console access → ✔
+Password → Custom
+Skip permissions
+Create user
+🔹 Create user3
+
+Repeat:
+
+Username → user3
+Console access → ✔
+Password → Custom
+Skip permissions
+Create user
+🔷 PART 4: CREATE POLICY (EC2 JSON)
+Left side → Policies
+Click → Create policy
+Select → JSON tab
+Paste:
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeInstances",
+        "ec2:StartInstances",
+        "ec2:StopInstances",
+        "ec2:RebootInstances",
+        "ec2:DescribeVolumes",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeKeyPairs"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+Click → Next
+Policy name → EC2_CustomPolicy
+Click → Create policy
+🔷 PART 5: CREATE GROUP (EC2 GROUP)
+Click → User groups → Create group
+Group name → EC2_group
+Add users:
+
+✔ user1
+✔ user3
+
+Attach permissions:
+
+Search:
+👉 EC2_CustomPolicy
+✔ Select it
+
+Click → Create group
+🔷 PART 6: CREATE GROUP (S3 GROUP)
+Click → Create group
+Group name → S3_support
+Add users:
+
+✔ user2
+
+Attach permissions:
+
+Search:
+👉 AmazonS3ReadOnlyAccess
+✔ Select
+
+Click → Create group
+🔷 PART 7: GET IAM LOGIN URL
+Go to IAM Dashboard
+Copy:
+👉 IAM user sign-in URL
+🔷 PART 8: CREATE EC2 INSTANCE
+🔹 Open EC2
+
+Search → Amazon EC2
+
+🔹 Launch Instance
+Click → Launch instances
+🔹 Configure
+Name → myserver
+AMI → Amazon Linux 2
+Instance type → t2.micro
+🔹 Key Pair
+Click → Create key pair
+Name → mykey
+Type → RSA
+Format → .pem
+Download file
+🔹 Network
+
+✔ Auto assign public IP → Enabled
+
+🔹 Security Group
+
+✔ Create new
+✔ Allow:
+
+SSH (port 22) → Anywhere
+🔹 Storage
+
+✔ Default (8 GB)
+
+🔹 Launch
+
+👉 Click → Launch instance
+
+🔹 Verify
+Go to Instances
+Status → Running
+Name → myserver
+🔷 PART 9: TEST USERS (VERY IMPORTANT)
+🔹 Login user1
+Use IAM URL
+Username → user1
+
+👉 Open EC2
+✔ Can view / limited access
+
+🔹 Login user2
+
+👉 Open Amazon S3
+✔ Read-only access
+
+🔹 Login user3
+
+👉 Open EC2
+✔ Full control

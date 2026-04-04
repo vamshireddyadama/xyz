@@ -1,0 +1,288 @@
+AWS RDS (POSTGRESQL) – FULL NAVIGATION GUIDE
+🔷 PART 1: OPEN RDS
+Login → AWS Console
+Top search bar → type RDS
+Click → Amazon RDS
+
+👉 You will see:
+
+Left sidebar (Databases, Snapshots, etc.)
+🔷 PART 2: CREATE DATABASE
+🔹 Step 1: Start Creation
+
+👉 Top right → Click Create database
+
+🔹 Step 2: Choose Creation Method
+
+You will see:
+
+Standard create
+Easy create
+
+✔ Select → Standard create
+
+🔹 Step 3: Engine Options
+
+Scroll → Engine options
+
+✔ Select:
+
+PostgreSQL
+🔹 Step 4: Templates
+
+Scroll → Templates
+
+✔ Select:
+
+Free tier
+🔹 Step 5: Settings
+
+Scroll → Settings
+
+Enter:
+
+DB instance identifier → mydb
+Master username → postgres
+Password → Postgres@123
+
+✔ Credential type:
+
+Self-managed
+🔹 Step 6: DB Instance Size
+
+Scroll → DB instance class
+
+✔ Select:
+
+db.t3.micro (free tier)
+🔹 Step 7: Storage
+
+Scroll → Storage
+
+✔ Keep default (20 GB)
+
+🔹 Step 8: Connectivity (IMPORTANT)
+
+Scroll → Connectivity
+
+You will see:
+
+Virtual private cloud (VPC)
+Subnet
+Public access
+
+👉 Set:
+✔ Public access → Yes
+
+🔹 Step 9: Database Authentication
+
+✔ Leave default
+
+🔹 Step 10: Create DB
+
+👉 Scroll fully down
+👉 Click Create database
+
+🔹 Step 11: Wait
+
+👉 Go to:
+
+Left → Databases
+
+✔ Wait until:
+
+Status → Available
+🔷 PART 3: COPY ENDPOINT
+🔹 Step 1:
+
+Click your DB → mydb
+
+🔹 Step 2:
+
+Scroll → Connectivity & security
+
+👉 Find:
+
+Endpoint
+Port (5432)
+
+✔ Copy endpoint
+
+🔷 PART 4: CREATE SECURITY GROUP
+🔹 Step 1:
+
+Search → Amazon EC2
+
+🔹 Step 2:
+
+Left sidebar → Click:
+👉 Security Groups
+
+🔹 Step 3:
+
+Top right → Click:
+👉 Create security group
+
+🔹 Step 4: Enter Details
+Name → rds-sg
+Description → Allow PostgreSQL
+VPC → default
+🔹 Step 5: Add Inbound Rules
+
+Scroll → Inbound rules
+
+Click → Add rule
+
+Rule 1:
+Type → PostgreSQL
+Port → 5432
+Source → Anywhere IPv4
+🔹 Step 6:
+
+👉 Click Create security group
+
+🔷 PART 5: ATTACH SECURITY GROUP TO RDS
+🔹 Step 1:
+
+Go back → RDS → Databases
+
+🔹 Step 2:
+
+Click → mydb
+
+🔹 Step 3:
+
+Top right → Click:
+👉 Modify
+
+🔹 Step 4:
+
+Scroll → Connectivity
+
+Find:
+👉 VPC security groups
+
+✔ Select:
+
+rds-sg
+❌ Remove default group
+🔹 Step 5:
+
+Scroll down
+
+✔ Tick:
+
+Apply immediately
+
+👉 Click Modify DB instance
+
+🔷 PART 6: CONNECT USING pgAdmin
+🔹 Step 1:
+
+Open → pgAdmin
+
+🔹 Step 2:
+
+Right click:
+👉 Servers → Register → Server
+
+🔹 Step 3: General Tab
+Name → MyRDS
+🔹 Step 4: Connection Tab
+Host → (paste endpoint)
+Port → 5432
+Username → postgres
+Password → Postgres@123
+
+✔ Tick:
+
+Save password
+🔹 Step 5:
+
+👉 Click Save
+
+✔ If correct → connection success
+
+🔷 PART 7: RUN SQL
+🔹 Step 1:
+
+Expand:
+
+Servers → MyRDS → Databases → postgres
+🔹 Step 2:
+
+Right click → Query Tool
+
+🔹 Step 3:
+CREATE TABLE student (
+    id INT PRIMARY KEY,
+    name VARCHAR(50)
+);
+
+INSERT INTO student VALUES (1, 'Surya');
+
+SELECT * FROM student;
+
+👉 Click ▶ Execute
+
+🔷 PART 8: DELETE DATABASE
+🔹 Step 1:
+
+Go to → RDS → Databases
+
+🔹 Step 2:
+
+Select → mydb
+
+🔹 Step 3:
+
+Click → Delete
+
+🔹 Step 4:
+
+Uncheck:
+
+❌ Final snapshot
+❌ Automated backup
+
+✔ Tick:
+
+Acknowledge
+🔹 Step 5:
+
+👉 Click Delete DB instance
+
+🔷 PART 9: DELETE SECURITY GROUP
+🔹 Step 1:
+
+Go to EC2 → Security Groups
+
+🔹 Step 2:
+
+Select → rds-sg
+
+🔹 Step 3:
+
+👉 Actions → Delete
+
+🎯 FINAL CHECKLIST
+
+✔ Database created
+✔ Endpoint copied
+✔ Security group created
+✔ Port 5432 enabled
+✔ pgAdmin connected
+✔ Query executed
+✔ DB deleted
+
+⚡ TROUBLESHOOT (VERY IMPORTANT)
+
+❌ Cannot connect in pgAdmin
+✔ Check:
+
+Public access = YES
+Port 5432 open
+Correct endpoint
+🧠 QUICK MEMORY
+
+👉 Create → Modify → SG → Connect → Query → Delete

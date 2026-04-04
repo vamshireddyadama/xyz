@@ -1,0 +1,110 @@
+IoT Dashboard (Full Setup) – Step by Step
+🔹 STEP 1: Start Node-RED
+
+Open CMD:
+
+node-red
+
+👉 Open browser:
+
+http://localhost:1880
+🔹 STEP 2: Add Nodes
+
+👉 Drag these nodes:
+
+Inject
+Function
+ui_slider
+ui_gauge (2 times)
+ui_chart
+ui_switch
+ui_dropdown
+🔹 STEP 3: Create Dashboard Group
+
+👉 Double click ui_slider
+
+Click Group → pencil icon
+Add:
+Tab: IoT Dashboard
+Group: Controls
+
+👉 Done
+
+🔹 STEP 4: Connect Flow
+
+Make this exact flow:
+
+Inject → Function → ui_slider → ui_gauge (1)
+                               → ui_gauge (2)
+                               → ui_chart
+
+ui_switch → ui_text (optional)
+
+ui_dropdown → ui_text (optional)
+
+👉 (You can add a ui_text if you want to display switch/dropdown values)
+
+🔹 STEP 5: Configure Function Node
+
+👉 Double click Function node
+
+Paste:
+
+var temp = Math.floor(Math.random() * 100);
+msg.payload = temp;
+return msg;
+
+👉 Done
+
+🔹 STEP 6: Configure Slider
+
+👉 Double click ui_slider:
+
+Label: Temperature Control
+Range: 0 → 100
+🔹 STEP 7: Configure Gauge 1
+
+👉 Double click first gauge:
+
+Label: Temperature Gauge
+Range: 0 → 100
+🔹 STEP 8: Configure Gauge 2
+
+👉 Double click second gauge:
+
+Label: Humidity Gauge
+Range: 0 → 100
+🔹 STEP 9: Configure Chart
+
+👉 Double click ui_chart:
+
+Label: Temperature Chart
+🔹 STEP 10: Configure Switch
+
+👉 Double click ui_switch:
+
+Label: Device ON/OFF
+On value: 1
+Off value: 0
+🔹 STEP 11: Configure Dropdown
+
+👉 Double click ui_dropdown:
+
+Label: Select Mode
+Options:
+Auto
+Manual
+Eco
+🔹 STEP 12: Deploy
+
+👉 Click Deploy
+
+🔹 STEP 13: Run Flow
+
+👉 Click Inject button
+
+🔹 STEP 14: Open Dashboard
+
+👉 Open:
+
+http://localhost:1880/ui

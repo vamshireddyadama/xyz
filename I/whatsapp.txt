@@ -1,0 +1,120 @@
+HTTP Request using Twilio (WhatsApp) – Step-by-Step
+🔹 Step 1: Create Twilio Account
+Go to: https://www.twilio.com
+Sign up / Login
+Go to Console Dashboard
+
+👉 Note:
+
+Account SID
+Auth Token
+🔹 Step 2: Setup WhatsApp Sandbox
+Go to Messaging → Try it out → WhatsApp Sandbox
+You will see:
+
+👉 Example:
+
+Send message: join <code>
+To: +14155238886
+Open WhatsApp on your phone
+Send that message
+
+👉 Now your number is connected ✅
+
+🔹 Step 3: Copy API Details
+
+From Twilio console:
+
+Account SID → ACxxxxxxxx
+Auth Token → your_token
+
+👉 API URL format:
+
+https://api.twilio.com/2010-04-01/Accounts/ACxxxxxxxx/Messages.json
+🔹 Step 4: Open Node-RED
+node-red
+
+👉 Open:
+
+http://localhost:1880
+🔹 Step 5: Create Flow
+
+Drag nodes:
+
+Inject
+Function
+HTTP Request
+Debug
+🔹 Step 6: Connect Nodes
+Inject → Function → HTTP Request → Debug
+🔹 Step 7: Configure Inject Node
+Payload → timestamp (default OK)
+🔹 Step 8: Configure Function Node
+
+👉 Double click Function node
+👉 Paste this code:
+
+const accountSid = "ACxxxxxxxxxxxxxxxx";
+const authToken = "your_auth_token";
+
+msg.auth = {
+    user: accountSid,
+    pass: authToken
+};
+
+msg.payload = new URLSearchParams({
+    From: "whatsapp:+14155238886",
+    To: "whatsapp:+91XXXXXXXXXX",
+    Body: "Hello from Node-RED"
+}).toString();
+
+msg.headers = {
+    "Content-Type": "application/x-www-form-urlencoded"
+};
+
+return msg;
+🔹 Step 9: Configure HTTP Request Node
+
+👉 Double click HTTP Request
+
+Set:
+
+Method → POST
+URL →
+https://api.twilio.com/2010-04-01/Accounts/ACxxxxxxxxxxxxxxxx/Messages.json
+Authentication → ✔ Use authentication
+Username → Account SID
+Password → Auth Token
+Return → a parsed JSON object
+
+👉 Click Done
+
+🔹 Step 10: Configure Debug Node
+Output → msg.payload
+🔹 Step 11: Deploy
+
+👉 Click Deploy
+
+🔹 Step 12: Execute
+
+👉 Click Inject button
+
+🎯 Expected Output
+✅ WhatsApp:
+
+👉 You will receive message:
+
+Hello from Node-RED
+✅ Debug Panel:
+{
+  "sid": "SMxxxxxxxx",
+  "status": "queued"
+}
+⚠️ Important Notes
+Replace:
+ACxxxxxxxx → your Account SID
+auth_token → your token
++91XXXXXXXXXX → your number
+Number must be joined to sandbox
+Use:
+Content-Type: application/x-www-form-urlencoded

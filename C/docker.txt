@@ -1,0 +1,106 @@
+DOCKER LAB – FINAL STEP-BY-STEP
+🔷 STEP 1: OPEN TERMINAL
+
+Open:
+
+Command Prompt (Windows)
+OR
+Terminal
+🔷 STEP 2: CHECK DOCKER
+docker --version
+
+✔ If version shows → OK
+❌ If error → start Docker Desktop
+
+🔷 STEP 3: CHECK IMAGES
+docker images
+🔷 STEP 4: DOWNLOAD HTTPD
+docker pull httpd
+
+✔ Downloads Apache server
+
+🔷 STEP 5: VERIFY IMAGE
+docker images
+
+✔ You should see httpd
+
+🔷 STEP 6: CREATE FOLDER
+mkdir mywebsite
+cd mywebsite
+🔷 STEP 7: CREATE HTML FILE
+notepad index.html
+
+Paste:
+
+<h1>Hello Docker Lab</h1>
+
+Save and close
+
+🔷 STEP 8: VERIFY FILE
+dir
+
+✔ Should show:
+
+index.html
+🔷 STEP 9: RUN CONTAINER (IMPORTANT)
+docker run -d --name my-file -p 8080:80 -v %cd%:/usr/local/apache2/htdocs httpd
+🔷 STEP 10: CHECK RUNNING CONTAINER
+docker ps
+
+✔ Should show:
+
+my-file
+🔷 STEP 11: OPEN BROWSER
+
+👉 Go to:
+
+http://localhost:8080
+
+✔ Output:
+
+Hello Docker Lab
+🔷 STEP 12: STOP CONTAINER
+docker stop my-file
+🔷 STEP 13: REMOVE CONTAINER
+docker rm my-file
+🔷 STEP 14: (OPTIONAL) REMOVE IMAGE
+docker rmi httpd
+🎯 FINAL OUTPUT
+
+✔ httpd image downloaded
+✔ Container created
+✔ HTML page displayed
+✔ Container stopped
+
+⚡ VERY IMPORTANT NOTES
+🔹 What is %cd% ?
+
+👉 %cd% = your current folder path
+
+Example:
+
+C:\Users\surya\mywebsite
+🔹 If %cd% not working
+
+Use full path:
+
+docker run -d --name my-file -p 8080:80 -v C:\Users\surya\mywebsite:/usr/local/apache2/htdocs httpd
+❌ COMMON ERRORS + FIX
+1. Docker not recognized
+
+✔ Start Docker Desktop
+
+2. Port already used
+-p 8081:80
+3. Page not showing
+
+✔ Check:
+
+File name = index.html
+Correct folder
+4. Container not running
+docker ps -a
+docker logs my-file
+🧠 MEMORY TRICK
+
+👉 Pull → Create file → Run → Browser → Stop

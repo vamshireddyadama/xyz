@@ -1,0 +1,48 @@
+Steps
+Drag: Inject → Function → Debug
+Connect: Inject → Function → Debug
+Inject payload (JSON):
+{"a":5,"b":3}
+Add function code
+Deploy → Click Inject
+Function Code
+let a = msg.payload.a;
+let b = msg.payload.b;
+msg.payload = a + b;
+return msg;
+Output
+8
+✅ 2. Greatest of Two Numbers
+Steps
+Drag: Inject → Function → Debug
+Connect nodes
+Inject payload:
+{"a":10,"b":20}
+Add function code
+Deploy → Inject
+Function Code
+let a = msg.payload.a;
+let b = msg.payload.b;
+msg.payload = (a > b) ? a : b;
+return msg;
+Output
+20
+✅ 3. Palindrome Check
+Steps
+Drag: Inject → Function → Debug
+Connect nodes
+Inject payload (string):
+madam
+Add function code
+Deploy → Inject
+Function Code
+let str = msg.payload;
+let rev = str.split('').reverse().join('');
+
+if(str === rev){
+    msg.payload = "Palindrome";
+} else {
+    msg.payload = "Not Palindrome";
+}
+
+return msg;

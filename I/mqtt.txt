@@ -1,0 +1,88 @@
+🚀 MQTT Publisher–Subscriber using Node-RED (Step-by-Step Execution)
+🔹 Step 1: Start Mosquitto Broker
+Open Command Prompt
+Run:
+mosquitto -p 1884 -v
+Ensure it shows:
+Opening ipv4 listen socket on port 1884
+
+👉 Keep this window open.
+
+🔹 Step 2: Open MQTT Explorer
+Open MQTT Explorer
+Click + (New Connection)
+Set:
+Protocol: mqtt://
+Host: localhost
+Port: 1884
+Click SAVE → CONNECT
+
+👉 Ensure status shows Connected
+
+🔹 Step 3: Start Node-RED
+Open new Command Prompt
+Run:
+node-red
+Open browser and go to:
+http://localhost:1880
+🔹 Step 4: Add Nodes in Node-RED
+
+Drag the following nodes into workspace:
+
+Inject node
+MQTT Out node
+MQTT In node
+Debug node
+🔹 Step 5: Connect Nodes
+
+Connect as:
+
+Inject → MQTT Out
+
+MQTT In → Debug
+🔹 Step 6: Configure MQTT Out (Publisher)
+Double click MQTT Out node
+Click edit (pencil icon)
+Enter:
+Server: localhost
+Port: 1884
+Set Topic:
+test/topic
+Click Done
+🔹 Step 7: Configure MQTT In (Subscriber)
+Double click MQTT In node
+Select same server
+Set Topic:
+test/topic
+Click Done
+🔹 Step 8: Configure Inject Node
+Double click Inject node
+Set:
+Payload: String
+Value:
+Hello MQTT
+Click Done
+🔹 Step 9: Configure Debug Node
+Double click Debug node
+Set Output:
+msg.payload
+Click Done
+🔹 Step 10: Deploy the Flow
+
+👉 Click Deploy button (top right)
+
+🔹 Step 11: Execute the Flow
+
+👉 Click the Inject button
+
+🎯 Expected Output
+In Node-RED Debug Panel:
+Hello MQTT
+In MQTT Explorer:
+Topic: test/topic
+Message: Hello MQTT
+⚠️ Important Notes (Write in mind for lab)
+Use same topic in both MQTT nodes
+Keep Mosquitto running always
+Use port 1884 to avoid conflicts
+Do not use online broker

@@ -1,0 +1,40 @@
+🔹 Aim
+
+To install Node-RED globally using Node Package Manager (npm) and run it on the system.
+
+🔹 Theory
+
+Node-RED is an open-source, flow-based development tool used for building Internet of Things (IoT) applications. It is built on Node.js and allows users to connect hardware devices, APIs, and online services using a browser-based editor.
+
+Node-RED uses a visual programming approach where applications are created by connecting nodes in a flow. Each node performs a specific function such as input, processing, or output.
+
+npm (Node Package Manager) is used to install Node-RED. The -g flag installs the package globally so it can be accessed from anywhere in the system. The --unsafe-perm option allows installation scripts to run with elevated permissions, which is useful in Linux or Raspberry Pi environments.
+
+Once installed, Node-RED runs a local server on port 1880 and can be accessed through a web browser.
+
+🔹 Requirements
+System with Node.js installed
+npm (comes with Node.js)
+Internet connection
+🔹 Procedure / Steps
+Step 1: Open Command Prompt / Terminal
+Step 2: Install Node-RED globally
+npm install -g node-red
+
+(If permission issues occur:)
+
+npm install -g --unsafe-perm node-red
+Step 3: Start Node-RED
+node-red
+Step 4: Open browser and access Node-RED
+http://localhost:1880
+Step 5: Verify installation
+Node-RED editor interface should open
+Ready to create flows
+🔹 Result
+
+Node-RED was successfully installed and executed. The web-based editor was accessed through the browser on port 1880.
+
+🔹 Conclusion
+
+Thus, Node-RED was installed globally using npm and executed successfully, enabling flow-based IoT application development.

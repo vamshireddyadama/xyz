@@ -1,0 +1,131 @@
+EC2 (UBUNTU) – COMPLETE STEP-BY-STEP
+🔷 PART 1: OPEN EC2
+Login to AWS Console
+Search → Amazon EC2
+Open EC2 Dashboard
+🔷 PART 2: LAUNCH UBUNTU INSTANCE
+🔹 Step 1: Click Launch
+
+👉 Click Launch instances
+
+🔹 Step 2: Name Instance
+Name → ubuntu-server ✅
+🔹 Step 3: Select AMI
+
+👉 Click:
+
+Ubuntu
+
+✔ Choose:
+
+Ubuntu Server 22.04 LTS (Free tier eligible)
+🔹 Step 4: Instance Type
+
+✔ Select:
+
+t2.micro (Free tier)
+🔹 Step 5: Create Key Pair (IMPORTANT)
+
+👉 Click:
+
+Create new key pair
+
+Enter:
+
+Name → ubuntu-key
+Type → RSA
+Format → .pem
+
+👉 Click Create key pair
+
+⚠ File downloads — don’t delete
+
+🔹 Step 6: Network Settings
+
+✔ Auto-assign public IP → Enabled
+
+🔹 Step 7: Security Group
+
+✔ Allow:
+
+SSH (port 22) → Anywhere (0.0.0.0/0)
+🔹 Step 8: Launch
+
+👉 Click Launch instance
+
+🔷 PART 3: VERIFY INSTANCE
+Click → View all instances
+Check:
+Name → ubuntu-server
+Status → Running ✅
+🔷 PART 4: CONNECT TO INSTANCE
+🔹 Step 1: Select Instance
+
+✔ Tick your instance
+
+🔹 Step 2: Click Connect
+
+👉 Click Connect (top)
+
+🔹 Step 3: EC2 Instance Connect
+Go to tab:
+👉 EC2 Instance Connect
+
+👉 Click:
+
+Connect
+🔹 Step 4: Terminal Opens
+
+You will see Linux terminal like:
+
+ubuntu@ip-xxx-xxx:~$
+🔷 PART 5: RUN COMMANDS (IMPORTANT FOR LAB)
+
+Type these one by one:
+
+✅ Basic Commands
+pwd
+ls
+whoami
+✅ Update System
+sudo apt update
+✅ Install Package
+sudo apt install apache2 -y
+✅ Start Service
+sudo systemctl start apache2
+✅ Check Status
+sudo systemctl status apache2
+✅ Get Public IP
+curl ifconfig.me
+
+👉 Copy IP → paste in browser
+✔ Apache default page should open
+
+🔷 PART 6: STOP / TERMINATE INSTANCE
+🔹 Step 1: Go to Instances
+
+Back to EC2 dashboard
+
+🔹 Step 2: Select Instance
+
+✔ Tick your instance
+
+🔹 Step 3: Stop Instance (optional)
+
+👉 Instance state → Stop
+
+🔹 Step 4: Terminate Instance
+
+👉 Instance state → Terminate
+
+✔ Confirm
+
+🔹 Step 5: Verify
+State → Terminated ✅
+🎯 FINAL OUTPUT
+
+✔ Ubuntu EC2 instance created
+✔ Connected via browser terminal
+✔ Commands executed
+✔ Apache installed and tested
+✔ Instance terminated
